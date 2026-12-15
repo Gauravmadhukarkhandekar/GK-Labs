@@ -47,14 +47,14 @@ export const SITE = {
   role: "Founder & Software Engineer",
   location: "Seattle, WA",
   availability: "Available for Q1/Q2 2027 projects",
-  email: "gaurav@gklabs.dev", // Replace with your email
-  phoneDisplay: "+1 (206) 555-0194", // Replace with your phone or leave blank to hide
-  phoneRaw: "+12065550194",
-  whatsappNumber: "", // Optional: e.g. "12065550194" (digits only, no +)
+  email: "gauravkhandekar700@gmail.com",
+  phoneDisplay: "+1 (206) 290-6582",
+  phoneRaw: "+12062906582",
+  whatsappNumber: "12062906582",
   websiteUrl: "https://gklabs.dev",
   linkedinUrl: "https://linkedin.com/in/gauravkhandekar",
   githubUrl: "https://github.com/gauravkhandekar",
-  // Get a free access key in 30 seconds at https://web3forms.com
+  // Get a free access key in 30 seconds at https://web3forms.com (enter gauravkhandekar700@gmail.com)
   web3FormsAccessKey: "",
 };
 
@@ -274,6 +274,14 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Full-stack LLM incident triage assistant that fuses production logs, stack traces, and metrics into root-cause hypotheses and remediation steps.",
     accentGradient: "from-[#1E1826] via-[#14111A] to-[#0D0D0F]",
     previewType: "oncall",
+    gallery: [
+      {
+        src: "/projects/ai-oncall-triage.jpg",
+        label: "Incident Triage Console",
+        caption:
+          "Fuses CloudWatch logs, stack traces, and latency metrics through the Claude API to generate root-cause hypotheses and remediation steps with -40% MTTR.",
+      },
+    ],
     metrics: [
       { value: "-40%", label: "Time to Diagnosis" },
       { value: "Multi-Source", label: "Logs + Traces + Metrics" },
@@ -305,6 +313,14 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Relational enterprise platform for employee onboarding, badge lifecycle management, and real-time swipe-event access auditing.",
     accentGradient: "from-[#141C26] via-[#10141B] to-[#0D0D0F]",
     previewType: "badge",
+    gallery: [
+      {
+        src: "/projects/enterprise-badge-access.jpg",
+        label: "Access & SSO Console",
+        caption:
+          "Java/Spring Boot & PostgreSQL enterprise platform managing employee badge lifecycles, Okta OIDC SSO, Spring Security RBAC, and live swipe-event audit trails.",
+      },
+    ],
     metrics: [
       { value: "Okta SSO", label: "OpenID Connect" },
       { value: "ACID", label: "PostgreSQL & MySQL" },

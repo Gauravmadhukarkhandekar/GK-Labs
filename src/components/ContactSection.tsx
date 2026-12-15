@@ -89,6 +89,16 @@ export default function ContactSection({
     window.location.href = `mailto:${SITE.email}?subject=${subject}&body=${body}`;
   };
 
+  const handleContinueWhatsApp = () => {
+    if (!SITE.whatsappNumber) return;
+    const text = encodeURIComponent(buildSummaryText());
+    window.open(
+      `https://wa.me/${SITE.whatsappNumber}?text=${text}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
+  };
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
 
@@ -215,14 +225,16 @@ export default function ContactSection({
 
               {SITE.whatsappNumber && (
                 <a
-                  href={`https://wa.me/${SITE.whatsappNumber}`}
+                  href={`https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(
+                    "Hi Gaurav, I would like to discuss a project with GKLABS."
+                  )}`}
                   target="_blank"
                   rel="noreferrer"
                   className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-obsidian-900/90 px-4 py-3.5 text-sm text-zinc-200 transition-colors hover:border-gold-400/35 hover:text-gold-300"
                 >
                   <span className="flex items-center gap-3">
                     <MessageSquare className="h-4 w-4 text-gold-400" />
-                    <span>WhatsApp Direct</span>
+                    <span>WhatsApp ({SITE.phoneDisplay})</span>
                   </span>
                   <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
                     DIRECT CHAT
@@ -417,23 +429,25 @@ export default function ContactSection({
                       ? "Sending..."
                       : SITE.web3FormsAccessKey
                       ? "Send enquiry"
-                      : "Send via email draft"}
+                      : "Open email draft"}
                   </span>
                 </button>
 
-                <button
-                  type="button"
-                  onClick={handleOpenEmailDraft}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-obsidian-850 px-4 py-2.5 text-xs font-medium text-zinc-300 transition-colors hover:border-gold-400/45 hover:text-gold-200"
-                >
-                  <Mail className="h-3.5 w-3.5 text-gold-400" />
-                  <span>Open email draft</span>
-                </button>
+                {SITE.whatsappNumber && (
+                  <button
+                    type="button"
+                    onClick={handleContinueWhatsApp}
+                    className="inline-flex items-center gap-2 rounded-full border border-gold-400/40 bg-gold-400/10 px-5 py-3 text-xs font-medium text-gold-200 transition-all duration-200 hover:border-gold-400 hover:bg-gold-400/20 sm:text-sm"
+                  >
+                    <MessageSquare className="h-4 w-4 text-gold-300" />
+                    <span>Continue in WhatsApp</span>
+                  </button>
+                )}
 
                 <button
                   type="button"
                   onClick={handleCopyEnquiry}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-obsidian-850 px-4 py-2.5 text-xs font-medium text-zinc-300 transition-colors hover:border-gold-400/45 hover:text-gold-200"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-obsidian-850 px-4 py-3 text-xs font-medium text-zinc-300 transition-colors hover:border-gold-400/45 hover:text-gold-200"
                 >
                   {copiedEnquiry ? (
                     <>

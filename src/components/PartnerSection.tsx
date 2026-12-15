@@ -44,6 +44,7 @@ export default function PartnerSection({
 
   return (
     <section
+      id="partners"
       ref={sectionRef}
       className="border-b border-white/[0.06] py-20 sm:py-28"
     >

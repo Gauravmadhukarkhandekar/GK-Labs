@@ -23,7 +23,7 @@ gsap.registerPlugin(ScrollTrigger);
 function CaseStudyVisual({ study }: { study: CaseStudy }) {
   if (study.gallery && study.gallery.length > 0) {
     return (
-      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/10 bg-[#060608] shadow-2xl">
+      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/[0.12] bg-[#060608] shadow-2xl">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={study.gallery[0].src}
@@ -435,9 +435,9 @@ export default function WorkSection() {
                 className="work-card group text-left focus:outline-none"
               >
                 <div
-                  className={`relative flex min-h-[240px] items-center justify-center overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-br ${study.accentGradient} p-5 transition-all duration-300 group-hover:border-gold-400/40 group-hover:shadow-[0_12px_40px_rgba(0,0,0,0.45)] sm:p-6`}
+                  className={`relative flex items-center justify-center overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-br ${study.accentGradient} p-4 transition-all duration-300 group-hover:border-gold-400/45 group-hover:shadow-[0_12px_40px_rgba(0,0,0,0.45)] sm:p-5`}
                 >
-                  <div className="w-full transition-transform duration-300 group-hover:-translate-y-1">
+                  <div className="w-full">
                     <CaseStudyVisual study={study} />
                   </div>
                 </div>

@@ -8,6 +8,7 @@ import {
   Github,
   Linkedin,
   Mail,
+  MessageCircle,
   QrCode,
   UserPlus,
 } from "lucide-react";
@@ -79,6 +80,19 @@ export default function AboutSection({ onOpenQr }: AboutSectionProps) {
 
             {/* Instant Action Pills */}
             <div className="mt-6 flex flex-wrap gap-2.5">
+              {SITE.whatsappNumber && (
+                <a
+                  href={`https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(
+                    "Hi Gaurav, I saw GKLABS and would love to discuss a project."
+                  )}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-lg border border-white/[0.09] bg-obsidian-850 px-3.5 py-2 text-xs text-zinc-300 transition-colors hover:border-gold-400/45 hover:text-gold-200"
+                >
+                  <MessageCircle className="h-3.5 w-3.5 text-gold-400" />
+                  <span>WhatsApp</span>
+                </a>
+              )}
               <a
                 href={`mailto:${SITE.email}`}
                 className="inline-flex items-center gap-2 rounded-lg border border-white/[0.09] bg-obsidian-850 px-3.5 py-2 text-xs text-zinc-300 transition-colors hover:border-gold-400/45 hover:text-gold-200"
