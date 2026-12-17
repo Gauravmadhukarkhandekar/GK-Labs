@@ -5,7 +5,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import {
-  Github,
   Linkedin,
   Mail,
   MessageCircle,
@@ -124,15 +123,6 @@ export default function AboutSection({ onOpenQr }: AboutSectionProps) {
               >
                 <Linkedin className="h-3.5 w-3.5 text-gold-400" />
                 <span>LinkedIn</span>
-              </a>
-              <a
-                href={SITE.githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-white/[0.09] bg-obsidian-850 px-3.5 py-2 text-xs text-zinc-300 transition-colors hover:border-gold-400/45 hover:text-gold-200"
-              >
-                <Github className="h-3.5 w-3.5 text-gold-400" />
-                <span>GitHub</span>
               </a>
             </div>
           </div>

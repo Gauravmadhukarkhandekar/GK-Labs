@@ -53,7 +53,6 @@ export const SITE = {
   whatsappNumber: "12062906582",
   websiteUrl: "https://gklabs.dev",
   linkedinUrl: "https://linkedin.com/in/gauravkhandekar",
-  githubUrl: "https://github.com/gauravkhandekar",
   // Get a free access key in 30 seconds at https://web3forms.com (enter gauravkhandekar700@gmail.com)
   web3FormsAccessKey: "",
 };
