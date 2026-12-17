@@ -59,9 +59,9 @@ export default function Hero() {
             </h1>
 
             <p className="hero-reveal mt-6 max-w-xl text-base leading-[1.7] text-zinc-300/90 sm:text-lg lg:text-[1.125rem]">
-              Custom web applications, AI co-pilots, POS systems, and AWS cloud
-              platforms—engineered from idea to production for founders and
-              growing businesses.
+              Custom B2B web applications, POS systems, and AI co-pilots—alongside
+              high-converting D2C storefronts and community platforms, engineered
+              from idea to production.
             </p>
 
             <div className="hero-reveal mt-9 flex flex-wrap items-center gap-6">

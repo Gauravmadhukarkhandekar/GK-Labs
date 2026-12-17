@@ -165,7 +165,7 @@ export default function AboutSection({ onOpenQr }: AboutSectionProps) {
                   CORE FOCUS
                 </div>
                 <div className="mt-1.5 text-sm font-medium text-zinc-100">
-                  Web Apps, AI Co-Pilots, POS &amp; AWS Cloud
+                  B2B Platforms, D2C Storefronts, AI &amp; AWS Cloud
                 </div>
               </div>
               <div>

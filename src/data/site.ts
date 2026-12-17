@@ -77,8 +77,8 @@ export const PROOF_METRICS = [
 ];
 
 export const HERO_PILLARS = [
-  { title: "Community Platforms", subtitle: "Beats of Washington" },
-  { title: "POS & Inventory", subtitle: "Sam's Tavern" },
+  { title: "B2B Software & POS", subtitle: "Ops, inventory & SaaS" },
+  { title: "D2C E-Commerce", subtitle: "Storefronts & checkout" },
   { title: "Artificial Intelligence", subtitle: "AI agents & copilots" },
   { title: "Cloud Engineering", subtitle: "AWS & enterprise APIs" },
 ];
@@ -86,9 +86,9 @@ export const HERO_PILLARS = [
 export const SERVICES: ServiceItem[] = [
   {
     number: "01",
-    title: "Custom software & SaaS development",
+    title: "B2B custom software & SaaS platforms",
     summary:
-      "Replace tangled spreadsheets and rigid off-the-shelf tools with a custom web application engineered around your exact business logic, permissions, and growth plan.",
+      "Replace tangled spreadsheets and rigid off-the-shelf tools with a custom B2B web application engineered around your exact business logic, permissions, and growth plan.",
     deliverables: [
       "Full-stack React, Next.js & Node.js platforms",
       "Role-based admin portals & multi-tenant workflows",
@@ -119,9 +119,9 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     number: "04",
-    title: "Websites, event platforms & e-commerce",
+    title: "D2C e-commerce, storefronts & event platforms",
     summary:
-      "Fast, conversion-focused websites and digital storefronts with live ticketing, registrations, auctions, and structured SEO metadata built to scale through traffic spikes.",
+      "Fast, conversion-focused D2C storefronts and consumer platforms with custom cart/checkout flows, live ticketing, auctions, and structured SEO metadata built to scale through traffic spikes.",
     deliverables: [
       "Custom storefronts, ticketing & live auctions",
       "Open Graph, JSON-LD & Core Web Vitals optimization",
