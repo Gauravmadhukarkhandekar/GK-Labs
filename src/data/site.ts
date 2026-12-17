@@ -52,7 +52,7 @@ export const SITE = {
   phoneRaw: "+12062906582",
   whatsappNumber: "12062906582",
   websiteUrl: "https://gklabs.dev",
-  linkedinUrl: "https://linkedin.com/in/gauravkhandekar",
+  linkedinUrl: "https://www.linkedin.com/in/gaurav-khandekar-943743169/",
   // Get a free access key in 30 seconds at https://web3forms.com (enter gauravkhandekar700@gmail.com)
   web3FormsAccessKey: "",
 };
