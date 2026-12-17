@@ -4,7 +4,7 @@ import React, { Component, ReactNode, useEffect, useMemo, useRef, useState } fro
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
-/* ---------- Smooth 60fps 2D-Canvas 3D Torus Knot Fallback (Zero WebGL Needed) ---------- */
+/* ---------- High-Density Luxury Woven-Gold 2D Fallback (only if WebGL is truly unavailable) ---------- */
 function Canvas2DTorusKnot() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -40,10 +40,10 @@ function Canvas2DTorusKnot() {
 
     const p = 2;
     const q = 3;
-    const tubularSegments = 160;
-    const radialSegments = 14;
+    const tubularSegments = 220;
+    const radialSegments = 22;
     const R = 1.05;
-    const rTube = 0.34;
+    const rTube = 0.35;
 
     const getPoint = (u: number, v: number) => {
       const cu = Math.cos(u);
@@ -56,7 +56,6 @@ function Canvas2DTorusKnot() {
       const cy = (R + 0.5 * cs) * su;
       const cz = 0.5 * ss;
 
-      // Approximate tangent
       const eps = 0.001;
       const u2 = u + eps;
       const q2 = (q / p) * u2;
@@ -87,7 +86,7 @@ function Canvas2DTorusKnot() {
 
     const start = performance.now();
     const render = (now: number) => {
-      const t = (now - start) * 0.00045;
+      const t = (now - start) * 0.0004;
       smoothX += (pointerX - smoothX) * 0.05;
       smoothY += (pointerY - smoothY) * 0.05;
 
@@ -96,12 +95,12 @@ function Canvas2DTorusKnot() {
       const h = rect.height;
       ctx.clearRect(0, 0, w, h);
 
-      const scale = Math.min(w, h) * 0.255;
+      const scale = Math.min(w, h) * 0.23;
       const cx = w / 2;
       const cy = h / 2;
 
       const rotY = t + smoothX * 0.35;
-      const rotX = Math.sin(t * 0.7) * 0.25 + smoothY * 0.3;
+      const rotX = Math.sin(t * 0.7) * 0.22 + smoothY * 0.28;
 
       const cosY = Math.cos(rotY);
       const sinY = Math.sin(rotY);
@@ -113,7 +112,7 @@ function Canvas2DTorusKnot() {
         const z1 = pt[0] * sinY + pt[2] * cosY;
         const y2 = pt[1] * cosX - z1 * sinX;
         const z2 = pt[1] * sinX + z1 * cosX;
-        const perspective = 4.6 / (4.6 - z2);
+        const perspective = 5.0 / (5.0 - z2);
         return {
           x: cx + x1 * scale * perspective,
           y: cy + y2 * scale * perspective,
@@ -121,41 +120,35 @@ function Canvas2DTorusKnot() {
         };
       };
 
-      // Draw longitudinal gold wire strands
-      for (let j = 0; j < radialSegments; j++) {
-        const v = (j / radialSegments) * Math.PI * 2;
-        ctx.beginPath();
-        for (let i = 0; i <= tubularSegments; i++) {
-          const u = (i / tubularSegments) * Math.PI * 2 * p;
-          const pr = project(getPoint(u, v));
-          if (i === 0) ctx.moveTo(pr.x, pr.y);
-          else ctx.lineTo(pr.x, pr.y);
-        }
-        ctx.strokeStyle = "rgba(214, 178, 114, 0.34)";
-        ctx.lineWidth = 0.9;
-        ctx.stroke();
-      }
-
-      // Draw radial gold rings
-      for (let i = 0; i < tubularSegments; i += 2) {
+      // Build rings and painter-sort back-to-front with dark core fill so front strands pop cleanly
+      const rings: { pts: { x: number; y: number; z: number }[]; avgZ: number }[] = [];
+      for (let i = 0; i < tubularSegments; i++) {
         const u = (i / tubularSegments) * Math.PI * 2 * p;
         let avgZ = 0;
-        const ring: { x: number; y: number; z: number }[] = [];
+        const pts: { x: number; y: number; z: number }[] = [];
         for (let j = 0; j <= radialSegments; j++) {
           const v = (j / radialSegments) * Math.PI * 2;
           const pr = project(getPoint(u, v));
-          ring.push(pr);
+          pts.push(pr);
           avgZ += pr.z;
         }
-        avgZ /= ring.length;
-        const alpha = Math.max(0.1, Math.min(0.7, (avgZ + 1.8) / 3.2));
+        rings.push({ pts, avgZ: avgZ / pts.length });
+      }
+
+      rings.sort((a, b) => a.avgZ - b.avgZ);
+
+      for (const ring of rings) {
+        const depth = Math.max(0, Math.min(1, (ring.avgZ + 1.8) / 3.4));
         ctx.beginPath();
-        ring.forEach((pr, idx) => {
+        ring.pts.forEach((pr, idx) => {
           if (idx === 0) ctx.moveTo(pr.x, pr.y);
           else ctx.lineTo(pr.x, pr.y);
         });
-        ctx.strokeStyle = `rgba(228, 200, 139, ${alpha.toFixed(2)})`;
-        ctx.lineWidth = 0.85;
+        ctx.closePath();
+        ctx.fillStyle = "rgba(10, 9, 8, 0.82)";
+        ctx.fill();
+        ctx.strokeStyle = `rgba(226, 194, 130, ${(0.14 + depth * 0.68).toFixed(2)})`;
+        ctx.lineWidth = 0.75 + depth * 0.45;
         ctx.stroke();
       }
 
@@ -268,7 +261,7 @@ function WovenGoldKnot() {
   );
 }
 
-/* ---------- Error Boundary so WebGL context limits NEVER crash the app ---------- */
+/* ---------- Error Boundary so missing WebGL NEVER crashes the app ---------- */
 interface ErrorBoundaryState {
   hasError: boolean;
 }
@@ -291,33 +284,8 @@ class WebGLErrorBoundary extends Component<
   }
 }
 
-function checkWebGLSupport(): boolean {
-  try {
-    const testCanvas = document.createElement("canvas");
-    const gl =
-      testCanvas.getContext("webgl2") ||
-      testCanvas.getContext("webgl") ||
-      testCanvas.getContext("experimental-webgl");
-    if (!gl) return false;
-    const loseExt = (gl as WebGLRenderingContext).getExtension(
-      "WEBGL_lose_context"
-    );
-    loseExt?.loseContext();
-    return true;
-  } catch {
-    return false;
-  }
-}
-
 export default function HeroSculpture() {
-  const [webglReady, setWebglReady] = useState<boolean | null>(null);
   const [contextLost, setContextLost] = useState(false);
-
-  useEffect(() => {
-    setWebglReady(checkWebGLSupport());
-  }, []);
-
-  const showWebGL = webglReady === true && !contextLost;
 
   return (
     <div className="relative h-[380px] w-full sm:h-[480px] lg:h-[580px] xl:h-[640px]">
@@ -325,10 +293,10 @@ export default function HeroSculpture() {
         className="pointer-events-none absolute inset-0 rounded-full bg-gold-radial blur-2xl"
         aria-hidden="true"
       />
-      {showWebGL ? (
+      {!contextLost ? (
         <WebGLErrorBoundary fallback={<Canvas2DTorusKnot />}>
           <Canvas
-            camera={{ position: [0, 0, 6.0], fov: 40 }}
+            camera={{ position: [0, 0, 6.2], fov: 40 }}
             dpr={[1, 2]}
             gl={{
               antialias: true,
@@ -336,10 +304,16 @@ export default function HeroSculpture() {
               powerPreference: "high-performance",
             }}
             onCreated={({ gl }) => {
-              gl.domElement.addEventListener("webglcontextlost", (e) => {
+              const canvas = gl.domElement;
+              const onLost = (e: Event) => {
                 e.preventDefault();
                 setContextLost(true);
-              });
+              };
+              const onRestored = () => {
+                setContextLost(false);
+              };
+              canvas.addEventListener("webglcontextlost", onLost, false);
+              canvas.addEventListener("webglcontextrestored", onRestored, false);
             }}
           >
             <ambientLight intensity={0.65} />
