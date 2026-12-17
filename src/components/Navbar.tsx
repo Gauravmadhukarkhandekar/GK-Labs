@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ArrowUpRight, Menu, QrCode, X } from "lucide-react";
+import MagneticWrap from "./MagneticWrap";
 
 interface NavbarProps {
   onOpenQr: () => void;
@@ -78,13 +79,15 @@ export default function Navbar({ onOpenQr }: NavbarProps) {
           >
             <QrCode className="h-[18px] w-[18px]" strokeWidth={1.75} />
           </button>
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-2.5 rounded-full border border-gold-400/55 bg-transparent px-6 py-2.5 text-[13.5px] font-medium text-zinc-100 transition-all duration-300 hover:border-gold-300 hover:bg-gold-400/10 hover:text-gold-200"
-          >
-            <span>Start a project</span>
-            <ArrowUpRight className="h-3.5 w-3.5 text-gold-300" />
-          </a>
+          <MagneticWrap strength={0.18}>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2.5 rounded-full border border-gold-400/55 bg-transparent px-6 py-2.5 text-[13.5px] font-medium text-zinc-100 transition-all duration-300 hover:border-gold-300 hover:bg-gold-400/10 hover:text-gold-200"
+            >
+              <span>Start a project</span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-gold-300" />
+            </a>
+          </MagneticWrap>
         </div>
 
         {/* Mobile controls */}

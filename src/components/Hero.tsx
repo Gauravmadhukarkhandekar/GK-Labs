@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { HERO_PILLARS, PROOF_METRICS, SITE } from "@/data/site";
+import MagneticWrap from "./MagneticWrap";
 
 const HeroSculpture = dynamic(() => import("./HeroSculpture"), {
   ssr: false,
@@ -65,10 +66,12 @@ export default function Hero() {
             </p>
 
             <div className="hero-reveal mt-9 flex flex-wrap items-center gap-6">
-              <a href="#contact" className="gold-pill-btn">
-                <span>Discuss a project</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
+              <MagneticWrap>
+                <a href="#contact" className="gold-pill-btn">
+                  <span>Discuss a project</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              </MagneticWrap>
               <a
                 href="#work"
                 className="group inline-flex items-center gap-2 text-sm font-medium text-zinc-300 transition-colors hover:text-gold-300"

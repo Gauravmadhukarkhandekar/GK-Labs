@@ -289,10 +289,55 @@ export default function HeroSculpture() {
 
   return (
     <div className="relative h-[380px] w-full sm:h-[480px] lg:h-[580px] xl:h-[640px]">
+      {/* Warm gold radial halo */}
       <div
         className="pointer-events-none absolute inset-0 rounded-full bg-gold-radial blur-2xl"
         aria-hidden="true"
       />
+
+      {/* Precision Animated SVG Orbital Reticle behind 3D sculpture */}
+      <div
+        className="pointer-events-none absolute inset-0 flex items-center justify-center"
+        aria-hidden="true"
+      >
+        <svg
+          viewBox="0 0 520 520"
+          className="h-[92%] w-[92%] max-h-[540px] max-w-[540px] opacity-65"
+          fill="none"
+        >
+          {/* Outer slow-rotating dashed gold ring */}
+          <g className="animate-orbit-slow origin-center" style={{ transformOrigin: "260px 260px" }}>
+            <circle
+              cx="260"
+              cy="260"
+              r="242"
+              stroke="#D6B272"
+              strokeOpacity="0.18"
+              strokeWidth="1"
+              strokeDasharray="3 9"
+            />
+            <circle cx="260" cy="18" r="2.5" fill="#E4C88B" fillOpacity="0.65" />
+            <circle cx="260" cy="502" r="2.5" fill="#D6B272" fillOpacity="0.45" />
+          </g>
+
+          {/* Inner counter-rotating fine architectural ring with cardinal ticks */}
+          <g className="animate-orbit-reverse origin-center" style={{ transformOrigin: "260px 260px" }}>
+            <circle
+              cx="260"
+              cy="260"
+              r="204"
+              stroke="#E4C88B"
+              strokeOpacity="0.14"
+              strokeWidth="0.85"
+              strokeDasharray="18 12"
+            />
+            <line x1="260" y1="48" x2="260" y2="62" stroke="#D6B272" strokeOpacity="0.45" strokeWidth="1" />
+            <line x1="260" y1="458" x2="260" y2="472" stroke="#D6B272" strokeOpacity="0.45" strokeWidth="1" />
+            <line x1="48" y1="260" x2="62" y2="260" stroke="#D6B272" strokeOpacity="0.45" strokeWidth="1" />
+            <line x1="458" y1="260" x2="472" y2="260" stroke="#D6B272" strokeOpacity="0.45" strokeWidth="1" />
+          </g>
+        </svg>
+      </div>
       {!contextLost ? (
         <WebGLErrorBoundary fallback={<Canvas2DTorusKnot />}>
           <Canvas
