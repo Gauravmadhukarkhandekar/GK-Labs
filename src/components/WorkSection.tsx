@@ -410,14 +410,18 @@ export default function WorkSection() {
           </p>
         </div>
 
-        {/* Featured Full-Width Flagship Showcases (Beats of Washington + Sam's Tavern) */}
+        {/* Featured Full-Width Flagship Showcases (Beats of Washington + Sam's Tavern + Verdelle) */}
         <div className="mt-12 space-y-8">
           {featuredStudies.map((study, idx) => (
             <FlagshipShowcaseCard
               key={study.id}
               study={study}
               badgeText={
-                idx === 0 ? "FLAGSHIP CASE STUDY" : "FEATURED HOSPITALITY BUILD"
+                idx === 0
+                  ? "FLAGSHIP CASE STUDY"
+                  : idx === 1
+                  ? "FEATURED HOSPITALITY BUILD"
+                  : "FEATURED E-COMMERCE BUILD"
               }
               onOpenModal={setActiveStudy}
             />

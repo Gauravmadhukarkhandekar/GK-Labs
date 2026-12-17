@@ -18,7 +18,7 @@ export interface CaseStudy {
   shortDescription: string;
   liveUrl?: string;
   accentGradient: string;
-  previewType: "bow" | "pos" | "oncall" | "badge";
+  previewType: "bow" | "pos" | "verdelle" | "oncall" | "badge";
   featured?: boolean;
   gallery?: CaseStudyImage[];
   metrics: { label: string; value: string }[];
@@ -263,6 +263,61 @@ export const CASE_STUDIES: CaseStudy[] = [
       "API Gateway",
       "CloudWatch",
       "QR / Barcode",
+    ],
+  },
+  {
+    id: "verdelle-skincare-ecommerce",
+    title: "Verdelle — Organic Skincare Store",
+    category: "Luxury E-Commerce · React + Node.js · Mobile-First",
+    shortDescription:
+      "Bespoke botanical wellness and organic skincare storefront featuring an interactive Ritual Quiz, smart category & concern filters, slide-out cart with free-shipping progress, promo codes, and streamlined checkout.",
+    accentGradient: "from-[#121F19] via-[#0E1512] to-[#0D0D0F]",
+    previewType: "verdelle",
+    featured: true,
+    gallery: [
+      {
+        src: "/projects/verdelle-storefront.jpg",
+        label: "Storefront & Ritual Bag",
+        caption:
+          "Editorial desktop and mobile storefront with seasonal campaign banners, interactive Ritual Quiz entry, and a live slide-out cart drawer tracking complimentary shipping thresholds.",
+      },
+      {
+        src: "/projects/verdelle-catalog.jpg",
+        label: "Responsive Catalog",
+        caption:
+          "Tablet and mobile shopping experience with multi-facet category and skin-concern filters, scent selectors, wishlist actions, and curated Holiday Edit collections.",
+      },
+      {
+        src: "/projects/verdelle-checkout.jpg",
+        label: "Checkout Experience",
+        caption:
+          "Frictionless 2-step checkout flow with promo code validation (VERDE15), dynamic shipping calculation, and synchronized mobile-to-desktop order summaries.",
+      },
+    ],
+    metrics: [
+      { value: "18+", label: "Curated Botanical SKUs" },
+      { value: "2-Step", label: "Frictionless Checkout" },
+      { value: "4.9 / 5", label: "Storefront UX Rating" },
+      { value: "100%", label: "Responsive Mobile-First" },
+    ],
+    challenge:
+      "Boutique skincare and wellness brands often get stuck with generic, slow e-commerce templates that dilute brand storytelling and create clunky mobile checkout drop-offs.",
+    solution:
+      "Engineered a custom React + Node.js luxury e-commerce storefront tailored around Verdelle's botanical aesthetic—combining fast client-side filtering, a personalized Ritual Quiz, live cart threshold incentives, and a clean 2-step checkout flow.",
+    highlights: [
+      "Conversion-focused slide-out Ritual Bag with live free-shipping progress bar ($75+ threshold) and instant promo code validation.",
+      "Multi-facet product discovery combining product categories (Body Butters, Sugar Polishes, Gift Sets) with skin-concern Ritual Focus filters and scent variants.",
+      "Seamless responsive design crafted across desktop, tablet, and mobile viewports with zero layout shift and fast asset loading.",
+      "Modular React & Node.js architecture ready for Stripe/Shopify checkout webhooks, inventory sync, and seasonal campaign drops.",
+    ],
+    stack: [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Tailwind CSS",
+      "Custom Cart Engine",
+      "Responsive UI",
+      "Promo & Tax Logic",
     ],
   },
   {
