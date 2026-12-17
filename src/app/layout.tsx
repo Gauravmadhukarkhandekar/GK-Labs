@@ -5,6 +5,11 @@ export const metadata: Metadata = {
   title: "GKLABS. — Independent Software & AI Engineering Studio",
   description:
     "Custom web applications, AI agents & co-pilots, POS & inventory systems, and scalable AWS cloud platforms engineered by Gaurav Khandekar in Seattle, WA.",
+  icons: {
+    icon: [{ url: "/favicon.svg?v=2", type: "image/svg+xml" }],
+    shortcut: "/favicon.svg?v=2",
+    apple: "/favicon.svg?v=2",
+  },
   openGraph: {
     title: "GKLABS. — You imagine it. I engineer it.",
     description:
@@ -29,6 +34,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <head>
+        <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"
